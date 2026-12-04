@@ -1,0 +1,284 @@
+================================================================================
+LEXIAI MOBILE — COMPLETE REPOSITORY EXPLANATION
+================================================================================
+
+1. OVERVIEW
+-----------
+LexAI Mobile is a legal research assistant built as a focused two-part system:
+
+  1. LexiAI-Mobile/   — React Native / Expo mobile application (iOS, Android, Web)
+  2. LexiAI-Backend/  — FastAPI Python backend for Retrieval-Augmented Generation
+                        (RAG), Gemini embeddings, and Pinecone vector retrieval
+
+When a user asks a legal question in the mobile app, the app streams the
+response in real time over Server-Sent Events (SSE) from the FastAPI backend.
+
+The backend operates in two modes automatically:
+  - Grounded RAG Mode (when PINECONE_API_KEY and PINECONE_INDEX_NAME are set):
+    Embeds the question with Google's `gemini-embedding-001` (384 dimensions),
+    queries the Pinecone index for up to 8 relevant passages, instructs Gemini
+    to answer strictly from those passages with inline bracket citations [1],
+    and sends the source metadata & excerpts to the mobile app so users can tap
+    any citation to inspect the original retrieved text.
+  - General AI Mode (when Pinecone is not configured):
+    Streams an answer from Gemini clearly prefixed with:
+    "General AI answer · Not verified against supplied sources"
+    and displays a "General AI" badge on the message card.
+
+
+2. REPOSITORY STRUCTURE (FILE-BY-FILE)
+--------------------------------------
+Root (`e:\lexiai\`):
+  .gitignore                  Ignores Python venvs, __pycache__, .env secrets,
+                              node_modules, .expo, build outputs, and logs.
+  LICENSE                     MIT License (Copyright (c) 2026 Omkar Shirole).
+  README.md                   Quick-start instructions for backend and mobile.
+  EXPLANATION.txt             This complete technical explanation file.
+
+Backend (`LexiAI-Backend/`):
+  main.py                     Entry point that adds `app/` to sys.path and
+                              exports the FastAPI `app` instance for uvicorn.
+  requirements.txt            Minimal Python dependencies:
+                              fastapi, uvicorn, pydantic, pydantic-settings,
+                              google-genai, pinecone, python-dotenv.
+  render.yaml                 Render.com deployment manifest running
+                              `uvicorn main:app --host 0.0.0.0 --port $PORT`.
+  ingest_knowledge.py         CLI script to chunk UTF-8 `.txt` / `.md` legal
+                              documents (1800 chars, 200 char overlap), embed
+                              via `gemini-embedding-001` (384 dims), and upsert
+                              to Pinecone using deterministic SHA-256 IDs.
+  .env.example                Template of environment variables.
+  .env                        Local secrets file (gitignored, never pushed).
+  .gitignore                  Backend-specific Python/env/artifact ignores.
+  README.md                   Backend API and setup summary.
+
+  app/main.py                 Creates the FastAPI application ("LexiAI Mobile
+                              API"), configures permissive CORS (`*`) for Expo
+                              Go / emulator / web access, and mounts routers:
+                                - rag.router        -> /api
+                                - health.router     -> /api/v1
+                                - embeddings.router -> /api/v1
+  app/core/config.py          Pydantic `Settings` class loading `.env` from
+                              `LexiAI-Backend/.env` or CWD `.env`. Exposes
+                              `GEMINI_API_KEY`, `GEMINI_API_KEYS`, `GEMINI_KEY_LIST`,
+                              `PINECONE_API_KEY`, `PINECONE_INDEX_NAME`,
+                              `PUBLIC_PINECONE_NAMESPACE`, `LLM_MODEL` (alias
+                              `GEMINI_MODEL`, default `gemini-2.5-flash`), `ENV`.
+  app/core/gemini.py          Lazily initializes and caches a single shared
+                              `google.genai.Client` using the first configured
+                              key in `GEMINI_KEY_LIST` (or default credentials).
+  app/api/v1/rag.py           Core mobile chat API (`GET /api/rag` and
+                              `POST /api/rag`): validates input, performs
+                              Pinecone retrieval, formats prompts with up to
+                              6 prior conversation turns, and streams SSE
+                              events (or returns JSON when `stream: false`).
+  app/api/v1/embeddings.py    Exposes `POST /api/v1/embed` returning a
+                              384-dimensional `gemini-embedding-001` vector.
+  app/api/v1/health.py        Exposes `GET /api/v1/health` reporting availability
+                              of `rag`, `embeddings`, `gemini_ai`, and `pinecone`.
+
+Mobile App (`LexiAI-Mobile/`):
+  index.ts                    Imports `react-native-gesture-handler` first and
+                              registers `App` via Expo's `registerRootComponent`.
+  App.tsx                     Main application shell: wraps root in
+                              `GestureHandlerRootView` + `SafeAreaProvider`,
+                              hydrates saved threads and server URL from
+                              AsyncStorage, manages live streaming state, abort/
+                              stop streaming (preserving partial text), message
+                              copying, starter questions, and modal/sheet state.
+  app.json                    Expo configuration (name "LexAI", scheme "lexiai",
+                              light theme `#f7f5ef`, adaptive Android icon,
+                              portrait orientation, iOS tablet support).
+  package.json                Expo SDK 58 / React 19.3 / React Native 0.88.1
+                              dependencies (`react-native-reanimated`,
+                              `react-native-gesture-handler`,
+                              `@react-native-async-storage/async-storage`,
+                              `expo-clipboard`, `expo-haptics`,
+                              `@expo/vector-icons`, `react-native-safe-area-context`).
+  tsconfig.json               TypeScript configuration for Expo.
+  LICENSE                     MIT License (Copyright (c) 2026 Omkar Shirole).
+  README.md                   Mobile app run guide.
+  assets/                     App icons, Android adaptive icon layers, splash
+                              screen icon, and web favicon.
+
+  src/theme.ts                Design tokens (`colors`, `spacing`, `radius`)
+                              using a warm parchment background (`#f7f5ef`),
+                              deep forest primary (`#193f36`), and gold accents.
+  src/types/chat.ts           TypeScript types: `SourceCitation`, `ChatMessage`,
+                              `ChatThread`, `RagStatus`.
+  src/lib/api.ts              Networking layer:
+                                - `getDefaultServerUrl()`: picks Expo host LAN IP
+                                  on port 8000 for Expo Go, `http://10.0.2.2:8000`
+                                  for Android emulator, or `http://localhost:8000`.
+                                - `normalizeServerUrl()`: trims trailing slashes
+                                  and adds `http://` if missing.
+                                - `fetchRagStatus()`: `GET /api/rag` with 6s timeout.
+                                - `streamRagAnswer()`: uses `XMLHttpRequest`
+                                  (`onprogress` + `onload`) to incrementally parse
+                                  SSE `data: ...` lines in React Native, since
+                                  React Native's `fetch` does not reliably expose
+                                  `ReadableStream` bodies on all platforms.
+                                - `stripTrailingSourcesSection()`: extracts and
+                                  strips the trailing `Sources:` footer so chips
+                                  render cleanly below the answer.
+  src/lib/storage.ts          AsyncStorage helpers persisting:
+                                - up to 40 chat threads (`lexiai.threads.v1`)
+                                - active thread ID (`lexiai.activeThreadId.v1`)
+                                - custom server URL (`lexiai.serverUrl.v1`)
+  src/components/
+    MarkdownMessage.tsx       Custom React Native Markdown renderer supporting
+                              headings (`#`, `##`, `###`), bold (`**`), italic
+                              (`*`), inline code (`` ` ``), blockquotes (`>`),
+                              ordered/unordered lists, tappable inline citation
+                              badges `[1]`, and bottom source chips.
+    CitationsSheet.tsx        Animated bottom sheet (`Modal` + Reanimated +
+                              Pan gesture) showing retrieved evidence cards,
+                              highlighted selected citation, and copy-to-clipboard
+                              with haptic feedback. Dragging down >110px or fast
+                              flick (>650 velocity) dismisses the sheet.
+    HistoryModal.tsx          Slide-up modal to search saved threads by title or
+                              message content, start a new research thread, switch
+                              threads, or delete threads with relative timestamps.
+    SettingsModal.tsx         Slide-up modal to configure/reset the backend URL,
+                              run `Save & Test` against `GET /api/rag`, and view
+                              live status for RAG API, Pinecone, and Gemini.
+    PressableScale.tsx        Reusable pressable wrapper using Reanimated scale
+                              (`0.97`) with system `ReduceMotion` support.
+
+
+3. END-TO-END REQUEST & SSE STREAMING PROTOCOL
+----------------------------------------------
+1. Health / Readiness Check (`GET /api/rag`):
+   Response (200 OK, `Cache-Control: no-store`):
+   {
+     "status": "ok",
+     "knowledgeBaseConnected": true | false,
+     "geminiConfigured": true | false
+   }
+
+2. Chat Query (`POST /api/rag`):
+   Request JSON:
+   {
+     "query": "What makes a contract enforceable in India?",
+     "history": [
+       { "role": "user" | "assistant", "content": "..." }
+     ],
+     "stream": true
+   }
+
+   Validation & Error Responses:
+   - 400 Bad Request: invalid JSON, empty query, or query > 4,000 characters
+   - 503 Service Unavailable: `GEMINI_API_KEY` / `GEMINI_API_KEYS` is not set
+   - 502 Bad Gateway: upstream embedding, Pinecone, or Gemini error before stream
+
+   SSE Event Stream (`Content-Type: text/event-stream; charset=utf-8`):
+   Each frame is formatted as `data: <json>\n\n`:
+   - Sources event (emitted first when Pinecone passages are found):
+     {"type": "sources", "sources": [{"index": 1, "source": "...", "excerpt": "..."}], "grounded": true}
+   - Chunk event (emitted incrementally as Gemini streams tokens):
+     {"type": "chunk", "content": "..."}
+   - Complete event (emitted at end of stream):
+     {"type": "complete", "content": "...", "sources": [...], "grounded": true | false}
+   - Error event (emitted if streaming fails mid-response):
+     {"type": "error", "error": "The answer could not be completed. Please try again."}
+
+   If `stream: false` is sent, `POST /api/rag` returns a single JSON object:
+   { "content": "...", "sources": [...], "grounded": true | false }
+
+3. Embedding Endpoint (`POST /api/v1/embed`):
+   Request:  { "text": "..." }
+   Response: { "embedding": [float, ...], "dimension": 384 }
+
+4. Health Probe (`GET /api/v1/health`):
+   Response:
+   {
+     "status": "healthy",
+     "version": "5.0.0",
+     "services": {
+       "rag": "available" | "unavailable",
+       "embeddings": "available" | "unavailable",
+       "gemini_ai": "available" | "unavailable",
+       "pinecone": "available" | "unavailable"
+     },
+     "environment": "development" | "production"
+   }
+
+
+4. KNOWLEDGE BASE INGESTION
+---------------------------
+Run `LexiAI-Backend/ingest_knowledge.py` to populate your Pinecone index:
+  python ingest_knowledge.py ./knowledge
+
+How it works:
+- Recursively scans a file or directory for `.txt` and `.md` UTF-8 files.
+- Splits normalized text into chunks of 1,800 characters with 200-character overlap.
+- Calls `gemini-embedding-001` with `output_dimensionality=384` (your Pinecone
+  index must be configured with 384 dimensions).
+- Computes a deterministic vector ID: `sha256("<relative_source>:<chunk_index>")`.
+- Upserts `{ id, values, metadata: { text, source } }` into `PINECONE_INDEX_NAME`
+  under `PUBLIC_PINECONE_NAMESPACE` (default `""`).
+- Re-running ingestion updates matching chunk IDs in place; if a file is deleted
+  or shortened, remove obsolete vectors from Pinecone separately.
+
+
+5. ENVIRONMENT VARIABLES (`LexiAI-Backend/.env`)
+------------------------------------------------
+Required for answers:
+  GEMINI_API_KEY=            Primary Google Gemini API key
+  GEMINI_API_KEYS=           Optional comma-separated key pool (first key used)
+
+Optional for RAG citations (without these, backend runs in General AI mode):
+  PINECONE_API_KEY=          Pinecone API key
+  PINECONE_INDEX_NAME=       Pinecone index name (must have 384 dimensions)
+  PUBLIC_PINECONE_NAMESPACE= Pinecone namespace (defaults to empty / default)
+
+Optional model & environment overrides:
+  GEMINI_MODEL=              Defaults to `gemini-2.5-flash`
+  ENV=                       `development` or `production`
+
+
+6. LOCAL SETUP & RUNNING
+------------------------
+Step 1 — Start the FastAPI Backend:
+  cd LexiAI-Backend
+  copy .env.example .env     (or cp .env.example .env)
+  # Fill in GEMINI_API_KEY (and Pinecone keys if using a knowledge base)
+  python -m venv .venv
+  .venv\Scripts\pip install -r requirements.txt
+  .venv\Scripts\uvicorn main:app --host 0.0.0.0 --port 8000
+
+  Note: `--host 0.0.0.0` is important so physical phones on the same Wi-Fi/LAN
+  can reach your PC.
+
+Step 2 — Start the Mobile App:
+  cd LexiAI-Mobile
+  npm install
+  npx expo start
+
+  From the Expo CLI:
+  - Scan the QR code with Expo Go on a physical phone
+  - Press `a` for Android emulator (automatically targets `http://10.0.2.2:8000`)
+  - Press `i` for iOS simulator (targets `http://localhost:8000`)
+  - Press `w` for Web browser
+
+Step 3 — Verification Commands:
+  Backend syntax check:  python -m compileall -q LexiAI-Backend
+  Mobile type check:     cd LexiAI-Mobile && npx tsc --noEmit
+
+
+7. TROUBLESHOOTING
+------------------
+- "Offline" status pill or connection timeout on a physical phone:
+  1. Ensure uvicorn was started with `--host 0.0.0.0 --port 8000` (not 127.0.0.1).
+  2. Ensure phone and computer are on the same Wi-Fi network and Windows Firewall
+     allows inbound TCP on port 8000.
+  3. Tap the status pill in the mobile header and enter `http://<PC-LAN-IP>:8000`,
+     then tap "Save & Test".
+- "General AI" mode instead of cited sources:
+  Verify both `PINECONE_API_KEY` and `PINECONE_INDEX_NAME` are set in
+  `LexiAI-Backend/.env`, `pinecone` is installed in Python, and restart uvicorn.
+- Empty results from Pinecone:
+  Check that your index dimension is 384, `PUBLIC_PINECONE_NAMESPACE` matches
+  where you ingested documents, and run `ingest_knowledge.py` on your `.txt`/`.md`
+  files.
+================================================================================
