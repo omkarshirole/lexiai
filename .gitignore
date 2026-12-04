@@ -1,0 +1,40 @@
+# Root level
+.venv/
+venv/
+.env
+.env.*
+*.log
+dev.log
+nltk_data/
+
+# Node modules
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.so
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo
+
+# Misc
+*.pem
+*.jks
+*.p12
+*.key
+*.mobileprovision

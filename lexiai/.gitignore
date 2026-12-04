@@ -1,0 +1,78 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Next.js build and production outputs
+.next/
+out/
+build/
+dist/
+
+# Python compiled files and environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtualenv and package management
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+
+# Logs and databases
+*.log
+*.db
+*.sqlite3
+
+# Environment files (sensitive credentials)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.backup
+*.env
+
+# Local system / project specific
+LegalMind/node_modules/
+LegalMind/.next/
+LegalMind/out/
+LegalMind/build/
+LegalMind/.vscode/
+LegalMind-Backend/.venv/
+LegalMind-Backend/__pycache__/
+LegalMind-Backend/nltk_data/
