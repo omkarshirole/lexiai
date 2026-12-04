@@ -1,40 +1,40 @@
-# Root level
+# Python & environments
 .venv/
 venv/
-.env
-.env.*
-*.log
-dev.log
-nltk_data/
-
-# Node modules
-node_modules/
-
-# Next.js
-.next/
-out/
-build/
-dist/
-
-# Python
 __pycache__/
 *.py[cod]
-*.pyc
+*$py.class
 *.so
+.pytest_cache/
 
-# IDE
+# Environment variables & logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Node & Expo
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Native & signing artifacts
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# IDE & OS
 .vscode/
 .idea/
 *.swp
 *.swo
 .DS_Store
-
-# TypeScript
-*.tsbuildinfo
-
-# Misc
-*.pem
-*.jks
-*.p12
-*.key
-*.mobileprovision
+Thumbs.db
