@@ -1,0 +1,57 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "ingest_knowledge.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "chunk-text-rs",
+  "exports": [
+    {
+      "name": "chunk_text",
+      "file": "ingest_knowledge.py",
+      "line": 23,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "size",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "1800"
+        },
+        {
+          "name": "overlap",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "200"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "collect_files",
+      "file": "ingest_knowledge.py",
+      "line": 15,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    },
+    {
+      "name": "main",
+      "file": "ingest_knowledge.py",
+      "line": 31,
+      "reason": "a command-line entry point: it stays in Python, and `app front-door` takes the command line over when the whole app moves"
+    }
+  ]
+}

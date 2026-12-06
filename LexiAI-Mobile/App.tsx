@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Linking } from "react-native";
 import {
   ActivityIndicator,
   FlatList,
@@ -8,6 +9,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
@@ -52,6 +54,17 @@ function makeThreadTitle(query: string): string {
   return clean.length > 64 ? `${clean.slice(0, 61)}...` : clean;
 }
 
+/**
+ * Opens a URL in the system's default web browser.
+ * Works on both mobile and web platforms.
+ */
+function openInBrowser(url: string): void {
+  const normalizedUrl = url.startsWith("http://") || url.startsWith("https://")
+    ? url
+    : `http://${url}`;
+  Linking.openURL(normalizedUrl).catch(() => {});
+}
+
 export default function App() {
   return (
     <GestureHandlerRootView style={styles.root}>
@@ -65,6 +78,8 @@ export default function App() {
 
 function LexAIMain() {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const isDesktop = width >= 1040;
   const listRef = useRef<FlatList<ChatMessage>>(null);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -318,6 +333,15 @@ function LexAIMain() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
   }, [activeThreadId, draftAnswer, draftGrounded, draftSources]);
 
+  const handleSelectThread = useCallback(
+    (id: string) => {
+      if (busy) handleStopStreaming();
+      setActiveThreadId(id);
+      setError("");
+    },
+    [busy, handleStopStreaming]
+  );
+
   const handleCopyMessage = useCallback(async (msg: ChatMessage) => {
     await Clipboard.setStringAsync(msg.content);
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -562,6 +586,18 @@ function LexAIMain() {
           <PressableScale
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+              openInBrowser(serverUrl);
+            }}
+            hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+            style={styles.headerIconBtn}
+            accessibilityLabel="Open backend in browser"
+          >
+            <Ionicons name="open-outline" size={21} color={colors.ink} />
+          </PressableScale>
+
+          <PressableScale
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
               startNewThread();
             }}
             hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
@@ -573,12 +609,78 @@ function LexAIMain() {
         </View>
       </View>
 
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={0}
-      >
-        {messages.length === 0 && !busy ? (
+      <View style={[styles.body, isDesktop && styles.desktopBody]}>
+        {isDesktop && (
+          <View style={styles.desktopSidebar}>
+            <PressableScale
+              onPress={startNewThread}
+              style={styles.sidebarNewButton}
+              accessibilityRole="button"
+            >
+              <Ionicons name="add" size={18} color="#ffffff" />
+              <Text style={styles.sidebarNewText}>New research</Text>
+            </PressableScale>
+            <Text style={styles.sidebarLabel}>RECENT RESEARCH</Text>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {threads.length === 0 ? (
+                <Text style={styles.sidebarEmpty}>Your research will appear here.</Text>
+              ) : (
+                threads.slice(0, 12).map((thread) => (
+                  <PressableScale
+                    key={thread.id}
+                    onPress={() => handleSelectThread(thread.id)}
+                    style={[
+                      styles.sidebarThread,
+                      thread.id === activeThreadId && styles.sidebarThreadActive,
+                    ]}
+                    accessibilityLabel={`Open research: ${thread.title}`}
+                    accessibilityRole="button"
+                  >
+                    <Text numberOfLines={2} style={styles.sidebarThreadText}>
+                      {thread.title}
+                    </Text>
+                  </PressableScale>
+                ))
+              )}
+            </ScrollView>
+            <PressableScale
+              onPress={() => setSettingsOpen(true)}
+              style={styles.sidebarConnection}
+              accessibilityRole="button"
+              accessibilityLabel="Open backend connection settings"
+            >
+              <View
+                style={[
+                  styles.statusDot,
+                  {
+                    backgroundColor: ragStatus?.knowledgeBaseConnected
+                      ? colors.success
+                      : ragStatus
+                        ? colors.gold
+                        : colors.errorBorder,
+                  },
+                ]}
+              />
+              <View style={styles.sidebarConnectionCopy}>
+                <Text style={styles.sidebarConnectionTitle}>Connection</Text>
+                <Text style={styles.sidebarConnectionStatus}>
+                  {ragStatus
+                    ? ragStatus.knowledgeBaseConnected
+                      ? "Sources connected"
+                      : "General AI mode"
+                    : "Backend offline"}
+                </Text>
+              </View>
+              <Ionicons name="settings-outline" size={17} color={colors.inkMuted} />
+            </PressableScale>
+          </View>
+        )}
+        <KeyboardAvoidingView
+          style={styles.flex}
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          keyboardVerticalOffset={0}
+        >
+          {messages.length === 0 && !busy ? (
           <ScrollView
             contentContainerStyle={styles.emptyContainer}
             keyboardShouldPersistTaps="handled"
@@ -617,7 +719,7 @@ function LexAIMain() {
               </View>
             </View>
           </ScrollView>
-        ) : (
+          ) : (
           <FlatList
             ref={listRef}
             data={messages}
@@ -628,7 +730,7 @@ function LexAIMain() {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           />
-        )}
+          )}
 
         {/* Composer */}
         <View
@@ -637,7 +739,8 @@ function LexAIMain() {
             { paddingBottom: Math.max(insets.bottom, 12) },
           ]}
         >
-          <View style={styles.composerBox}>
+          <View style={styles.composerInner}>
+            <View style={styles.composerBox}>
             <TextInput
               value={question}
               onChangeText={setQuestion}
@@ -670,12 +773,14 @@ function LexAIMain() {
                 <Ionicons name="arrow-up" size={20} color="#ffffff" />
               </PressableScale>
             )}
+            </View>
+            <Text style={styles.disclaimer}>
+              Verify primary legal sources before making legal decisions.
+            </Text>
           </View>
-          <Text style={styles.disclaimer}>
-            Verify primary legal sources before making legal decisions.
-          </Text>
         </View>
-      </KeyboardAvoidingView>
+        </KeyboardAvoidingView>
+      </View>
 
       <CitationsSheet
         visible={citationSheet.visible}
@@ -690,10 +795,7 @@ function LexAIMain() {
         visible={historyOpen}
         threads={threads}
         activeThreadId={activeThreadId}
-        onSelectThread={(id) => {
-          setActiveThreadId(id);
-          setError("");
-        }}
+        onSelectThread={handleSelectThread}
         onNewThread={startNewThread}
         onDeleteThread={handleDeleteThread}
         onClose={() => setHistoryOpen(false)}
@@ -722,6 +824,90 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.bg,
+    overflow: "hidden",
+  },
+  body: {
+    flex: 1,
+    flexDirection: "row",
+  },
+  desktopBody: {
+    paddingHorizontal: 20,
+    paddingBottom: 16,
+    gap: 18,
+  },
+  desktopSidebar: {
+    width: 252,
+    flexShrink: 0,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    padding: 14,
+  },
+  sidebarNewButton: {
+    minHeight: 42,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    borderRadius: radius.sm,
+    backgroundColor: colors.primary,
+    marginBottom: 20,
+  },
+  sidebarNewText: {
+    color: "#ffffff",
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  sidebarLabel: {
+    fontSize: 10,
+    fontWeight: "700",
+    letterSpacing: 1,
+    color: colors.inkMuted,
+    marginBottom: 8,
+    marginHorizontal: 4,
+  },
+  sidebarEmpty: {
+    fontSize: 13,
+    lineHeight: 19,
+    color: colors.inkMuted,
+    padding: 4,
+  },
+  sidebarThread: {
+    paddingHorizontal: 9,
+    paddingVertical: 10,
+    borderRadius: radius.sm,
+    marginBottom: 3,
+  },
+  sidebarThreadActive: {
+    backgroundColor: colors.primarySoft,
+  },
+  sidebarThreadText: {
+    color: colors.ink,
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  sidebarConnection: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 9,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    paddingTop: 12,
+    marginTop: 8,
+  },
+  sidebarConnectionCopy: {
+    flex: 1,
+    gap: 2,
+  },
+  sidebarConnectionTitle: {
+    color: colors.ink,
+    fontSize: 12.5,
+    fontWeight: "700",
+  },
+  sidebarConnectionStatus: {
+    color: colors.inkMuted,
+    fontSize: 11.5,
   },
   header: {
     flexDirection: "row",
@@ -800,6 +986,9 @@ const styles = StyleSheet.create({
   emptyContainer: {
     flexGrow: 1,
     justifyContent: "space-between",
+    width: "100%",
+    maxWidth: 880,
+    alignSelf: "center",
     paddingHorizontal: 20,
     paddingTop: 28,
     paddingBottom: 20,
@@ -868,6 +1057,9 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   chatList: {
+    width: "100%",
+    maxWidth: 880,
+    alignSelf: "center",
     paddingHorizontal: 16,
     paddingTop: 16,
     gap: 14,
@@ -1032,6 +1224,11 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
     paddingHorizontal: 14,
     paddingTop: 10,
+  },
+  composerInner: {
+    width: "100%",
+    maxWidth: 880,
+    alignSelf: "center",
   },
   composerBox: {
     flexDirection: "row",

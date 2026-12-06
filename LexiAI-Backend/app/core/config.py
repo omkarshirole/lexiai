@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     PINECONE_INDEX_NAME: str = Field("", alias="PINECONE_INDEX_NAME")
     PUBLIC_PINECONE_NAMESPACE: str = Field("", alias="PUBLIC_PINECONE_NAMESPACE")
 
-    LLM_MODEL: str = Field("gemini-2.5-flash", alias="GEMINI_MODEL")
+    LLM_MODEL: str = Field("gemini-3.5-flash-lite", alias="GEMINI_MODEL")
 
     @property
     def GEMINI_KEY_LIST(self) -> List[str]:

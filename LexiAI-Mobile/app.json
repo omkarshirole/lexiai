@@ -24,7 +24,12 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "name": "LexAI — Legal research grounded in sources",
+      "shortName": "LexAI",
+      "description": "Ask legal questions in plain language and review answers alongside their source passages.",
+      "themeColor": "#193f36",
+      "backgroundColor": "#f7f5ef"
     }
   }
 }

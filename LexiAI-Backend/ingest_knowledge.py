@@ -50,6 +50,7 @@ def main() -> None:
     namespace = os.getenv("PUBLIC_PINECONE_NAMESPACE", "")
 
     total = 0
+    batch_size = 32
     for path in files:
         source = (
             path.name
@@ -57,23 +58,43 @@ def main() -> None:
             else str(path.relative_to(target)).replace("\\", "/")
         )
         passages = chunk_text(path.read_text(encoding="utf-8"))
-        for i, passage in enumerate(passages):
+        for start in range(0, len(passages), batch_size):
+            batch = passages[start : start + batch_size]
             response = ai.models.embed_content(
                 model="gemini-embedding-001",
-                contents=[passage],
+                contents=batch,
                 config={"output_dimensionality": 384},
             )
-            values = list(response.embeddings[0].values) if response.embeddings else []
-            if not values:
-                raise RuntimeError(f"Embedding failed for {source} chunk {i}")
-            doc_id = hashlib.sha256(f"{source}:{i}".encode("utf-8")).hexdigest()
+            embeddings = getattr(response, "embeddings", None) or []
+            if len(embeddings) != len(batch):
+                raise RuntimeError(
+                    f"Expected {len(batch)} embeddings for {source} chunks "
+                    f"{start}-{start + len(batch) - 1}, got {len(embeddings)}"
+                )
+
+            vectors = []
+            for offset, (passage, embedding) in enumerate(zip(batch, embeddings)):
+                values = list(getattr(embedding, "values", None) or [])
+                if not values:
+                    raise RuntimeError(
+                        f"Embedding failed for {source} chunk {start + offset}"
+                    )
+                chunk_index = start + offset
+                doc_id = hashlib.sha256(
+                    f"{source}:{chunk_index}".encode("utf-8")
+                ).hexdigest()
+                vectors.append(
+                    {
+                        "id": doc_id,
+                        "values": values,
+                        "metadata": {"text": passage, "source": source},
+                    }
+                )
             index.upsert(
-                vectors=[
-                    {"id": doc_id, "values": values, "metadata": {"text": passage, "source": source}}
-                ],
+                vectors=vectors,
                 namespace=namespace,
             )
-            total += 1
+            total += len(vectors)
         print(f"{source}: {len(passages)} passages")
 
     print(f"Indexed {total} passages.")

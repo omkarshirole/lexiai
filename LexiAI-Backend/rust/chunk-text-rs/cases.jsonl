@@ -1,0 +1,233 @@
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["straße", 2, 1], "ok": ["st", "tr", "ra", "aß", "ße", "e"], "post": true}
+{"fn": "chunk_text", "args": ["a😀b😀c", {"$undefined": true}, 1], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a.b.c", 2], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["Hello World", 100, 42], "ok": ["Hello World"], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", 1, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["a.b.c", 255, 0], "ok": ["a.b.c"], "post": true}
+{"fn": "chunk_text", "args": ["ns:key.path", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["hello😀", 100, 100], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["a.b.c", 7, -2147483648], "ok": ["a.b.c"], "post": true}
+{"fn": "chunk_text", "args": [":", -1], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["abc", 7, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["a:b:c", 100, -1], "ok": ["a:b:c"], "post": true}
+{"fn": "chunk_text", "args": ["key_name-1", 2147483647, 255], "ok": ["key_name-1"], "post": true}
+{"fn": "chunk_text", "args": ["a😀b😀c", {"$undefined": true}, 0], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["hello", 100, 7], "ok": ["hello"], "post": true}
+{"fn": "chunk_text", "args": [".leadingsrc/a/b.ts", {"$undefined": true}, {"$undefined": true}], "ok": [".leadingsrc/a/b.ts"], "post": true}
+{"fn": "chunk_text", "args": ["日本語のテキスト", {"$undefined": true}, 42], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["Hello World", 0, 0], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["étrailing.", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["ab", 0, 2], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["ünïcödé", 42, 42], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["ns:key.path", {"$undefined": true}, 1], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["straße", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["﻿bom", 7, 9223372036854775807], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["./x/**/*.json", -1, -100], "ok": ["./x/**/*.jso"], "post": true}
+{"fn": "chunk_text", "args": ["hello", 2147483647, 255], "ok": ["hello"], "post": true}
+{"fn": "chunk_text", "args": ["trailing.", 0, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["hello world", {"$undefined": true}, 7], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["ünïcödétrailing.", 2147483647, 9223372036854775807], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["hello", 2, 2], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["src/a/b.ts", 9223372036854775807, 255], "ok": ["src/a/b.ts"], "post": true}
+{"fn": "chunk_text", "args": ["  padded  ", 7], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["é", -100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["trailing.é", -1, -2147483648], "ok": ["trailing.e"], "post": true}
+{"fn": "chunk_text", "args": ["hello world", 255, 7], "ok": ["hello world"], "post": true}
+{"fn": "chunk_text", "args": ["trailing.", {"$undefined": true}, -1], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a", 1, -2147483648], "ok": ["a"], "post": true}
+{"fn": "chunk_text", "args": ["ünïcödé", {"$undefined": true}, -100], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["line1\nline2", -1, -1], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["ΣΊΣΥΦΟΣ", 255], "ok": ["ΣΊΣΥΦΟΣ"], "post": true}
+{"fn": "chunk_text", "args": ["a😀b😀c", -2147483648, 100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["HELLO", 100, -1], "ok": ["HELLO"], "post": true}
+{"fn": "chunk_text", "args": ["a..b", {"$undefined": true}, -1], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["  padded  ﻿bom", 0, 9223372036854775807], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["abcünïcödé", 7, 42], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["hello world", 7, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": [":", {"$undefined": true}, -100], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["ab", 255, 9223372036854775807], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["straße", -2147483648, 100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["ns:key.path", -1, -100], "ok": ["ns:key.pat"], "post": true}
+{"fn": "chunk_text", "args": [":", {"$undefined": true}, 1], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["./x/**/*.json", -1, 100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["{name} has {count} items", -100, 7], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["straße", 7], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["key_name-1"], "ok": ["key_name-1"], "post": true}
+{"fn": "chunk_text", "args": ["İstanbul", 2, 1], "ok": ["İs", "st", "ta", "an", "nb", "bu", "ul", "l"], "post": true}
+{"fn": "chunk_text", "args": ["  padded  HELLO", 100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["straße", 2, 2], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["a  padded  ", {"$undefined": true}, 100], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["  padded  key_name-1", -2147483648, -100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["line1\nline2", 9223372036854775807, 7], "ok": ["line1\nline2"], "post": true}
+{"fn": "chunk_text", "args": ["trailing.", 2, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["日本語のテキスト", {"$undefined": true}, 2147483647], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["  padded  ", 1], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["İstanbul", 100, 1], "ok": ["İstanbul"], "post": true}
+{"fn": "chunk_text", "args": ["a", 7, 2147483647], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["ab", -1, 0], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["Hello World", 9223372036854775807, 2147483647], "ok": ["Hello World"], "post": true}
+{"fn": "chunk_text", "args": ["straße", {"$undefined": true}], "ok": ["straße"], "post": true}
+{"fn": "chunk_text", "args": ["", {"$undefined": true}, -2147483648], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["straßeline1\nline2", -2147483648], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["HELLO", -100, -100], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["é  padded  ", 2, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["src/a/b.tshello", 255, 42], "ok": ["src/a/b.tshello"], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", 9223372036854775807], "ok": ["tab\tseparated"], "post": true}
+{"fn": "chunk_text", "args": ["abc", 255, 7], "ok": ["abc"], "post": true}
+{"fn": "chunk_text", "args": ["ns:key.path", 0, -100], "ok": [""], "post": true}
+{"fn": "chunk_text", "args": ["日本語のテキストns:key.path", 1, 0], "ok": ["日", "本", "語", "の", "テ", "キ", "ス", "ト", "n", "s", ":", "k", "e", "y", ".", "p", "a", "t", "h"], "post": true}
+{"fn": "chunk_text", "args": ["a", 7, 100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["abc", {"$undefined": true}, -100], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["é", 9223372036854775807, -1], "ok": ["é"], "post": true}
+{"fn": "chunk_text", "args": ["ünïcödé", 0], "ok": [], "post": true}
+{"fn": "chunk_text", "args": [".leading", {"$undefined": true}, 7], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparatedabc", -2147483648, 9223372036854775807], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["hellostraße", -1, 2147483647], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["a..b./x/**/*.json", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["ns:key.path", {"$undefined": true}, -100], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["Hello World", -100, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["é", 2, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["İstanbul", 2147483647, 100], "ok": ["İstanbul"], "post": true}
+{"fn": "chunk_text", "args": ["İstanbul", 255, -1], "ok": ["İstanbul"], "post": true}
+{"fn": "chunk_text", "args": ["😀a😀b😀c", 255, 1], "ok": ["😀a😀b😀c"], "post": true}
+{"fn": "chunk_text", "args": ["Hello Worldünïcödé", 9223372036854775807, 1], "ok": ["Hello Worldünïcödé"], "post": true}
+{"fn": "chunk_text", "args": ["Hello World", 100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["src/a/b.tssrc/a/b.ts", 255, -2147483648], "ok": ["src/a/b.tssrc/a/b.ts"], "post": true}
+{"fn": "chunk_text", "args": ["  padded  ", 2147483647], "ok": ["padded"], "post": true}
+{"fn": "chunk_text", "args": ["a﻿bom", 2147483647, 2], "ok": ["a﻿bom"], "post": true}
+{"fn": "chunk_text", "args": [".leading", 0, -100], "ok": [""], "post": true}
+{"fn": "chunk_text", "args": ["HELLO", 42, -100], "ok": ["HELLO"], "post": true}
+{"fn": "chunk_text", "args": ["é", 2], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["key_name-1", 2], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["astraße", -2147483648, 2147483647], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["a😀b😀c", 42, 9223372036854775807], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["trailing.", 2, 7], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["ab", 100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["é", -1, 7], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["a..b", -100, -1], "ok": [], "post": true}
+{"fn": "chunk_text", "args": [":", -2147483648, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparatedİstanbul", 2147483647, 100], "ok": ["tab\tseparatedİstanbul"], "post": true}
+{"fn": "chunk_text", "args": ["a.b.c", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["./x/**/*.json", 1, -2147483648], "ok": ["."], "post": true}
+{"fn": "chunk_text", "args": ["😀", 7, -1], "ok": ["😀"], "post": true}
+{"fn": "chunk_text", "args": ["a.b.c", {"$undefined": true}, 2147483647], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": [".leading", 7, 2], "ok": [".leadin", "ing"], "post": true}
+{"fn": "chunk_text", "args": ["key_name-1", 255, 9223372036854775807], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["src/a/b.ts", 7, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparatedline1\nline2", 0, 100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["hello world", 9223372036854775807, 2], "ok": ["hello world"], "post": true}
+{"fn": "chunk_text", "args": ["😀", -100, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["trailing.tab\tseparated", 1, 9223372036854775807], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["😀", 255, -100], "ok": ["😀"], "post": true}
+{"fn": "chunk_text", "args": ["ünïcödé", 2, 42], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["{name} has {count} items", 0, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["hello world", 100, 100], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["HELLO", 9223372036854775807, 255], "ok": ["HELLO"], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, -100], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a😀b😀c", 100, -1], "ok": ["a😀b😀c"], "post": true}
+{"fn": "chunk_text", "args": ["a..bsrc/a/b.ts", -100, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["emoji 👍🏽 mix", 9223372036854775807, 2147483647], "ok": ["emoji 👍🏽 mix"], "post": true}
+{"fn": "chunk_text", "args": ["{name} has {count} items{name} has {count} items", 255, -100], "ok": ["{name} has {count} items{name} has {count} items"], "post": true}
+{"fn": "chunk_text", "args": ["a😀b😀ca😀b😀c", -2147483648], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["a.b.c", 2, -100], "ok": ["a."], "post": true}
+{"fn": "chunk_text", "args": ["hello world", 0, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["😀", {"$undefined": true}, -1], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a😀b😀c", {"$undefined": true}, 2147483647], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": [".leading", {"$undefined": true}, -2147483648], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["日本語のテキスト", 7, 9223372036854775807], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["line1\nline2", {"$undefined": true}, 100], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["é", 9223372036854775807, {"$undefined": true}], "ok": ["é"], "post": true}
+{"fn": "chunk_text", "args": ["ünïcödé.leading", 1, -1], "ok": ["ü", "ï", "ö", "é", "l", "a", "i", "g"], "post": true}
+{"fn": "chunk_text", "args": ["straße", -100, 2147483647], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["ΣΊΣΥΦΟΣa", -1, 1], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["HELLO", {"$undefined": true}, {"$undefined": true}], "ok": ["HELLO"], "post": true}
+{"fn": "chunk_text", "args": ["a.b.c", {"$undefined": true}, 100], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": [":", {"$undefined": true}, 2], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["日本語のテキスト", -100, 7], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["a:b:c", {"$undefined": true}], "ok": ["a:b:c"], "post": true}
+{"fn": "chunk_text", "args": ["{name} has {count} items", -100, 100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": [".leading", 9223372036854775807, 0], "ok": [".leading"], "post": true}
+{"fn": "chunk_text", "args": ["Hello World", 7], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["{name} has {count} items", {"$undefined": true}, 2147483647], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["ns:key.path", 2147483647, 1], "ok": ["ns:key.path"], "post": true}
+{"fn": "chunk_text", "args": ["{name} has {count} items", 42, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["ΣΊΣΥΦΟΣ", -100, 7], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["ns:key.path", 42, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["  padded  ", -100, 2147483647], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["trailing.", {"$undefined": true}, 0], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["trailing.", 2, 0], "ok": ["tr", "ai", "li", "ng", "."], "post": true}
+{"fn": "chunk_text", "args": ["trailing.", 2147483647, 2147483647], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated"], "ok": ["tab\tseparated"], "post": true}
+{"fn": "chunk_text", "args": ["é", 7, 2147483647], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["hello worldline1\nline2", -1, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["a.b.ca..b", 1, 42], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["ns:key.path", 7, -2147483648], "ok": ["ns:key."], "post": true}
+{"fn": "chunk_text", "args": ["a:b:c", -1, 2147483647], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["line1\nline2", -1, -2147483648], "ok": ["line1\nline"], "post": true}
+{"fn": "chunk_text", "args": ["trailing.hello world", -1, -1], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["straßetab\tseparated", {"$undefined": true}, -1], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a.b.c", 2, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparateda😀b😀c", {"$undefined": true}, 100], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["ünïcödé", 9223372036854775807, 100], "ok": ["ünïcödé"], "post": true}
+{"fn": "chunk_text", "args": ["é", 2147483647, -1], "ok": ["é"], "post": true}
+{"fn": "chunk_text", "args": ["HELLO  padded  ", -1, 2], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["hello", 255, 2147483647], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["line1\nline2", {"$undefined": true}, {"$undefined": true}], "ok": ["line1\nline2"], "post": true}
+{"fn": "chunk_text", "args": ["a😀b😀chello world", 2, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, 1], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["ns:key.pathİstanbul", {"$undefined": true}, 2], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["日本語のテキスト", 2], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["Hello World", {"$undefined": true}, 7], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a", -100, -2147483648], "ok": [""], "post": true}
+{"fn": "chunk_text", "args": ["İstanbul", 2147483647, -2147483648], "ok": ["İstanbul"], "post": true}
+{"fn": "chunk_text", "args": ["abc", {"$undefined": true}, 2147483647], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a", {"$undefined": true}, 42], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a:b:c:", 42, -2147483648], "ok": ["a:b:c:"], "post": true}
+{"fn": "chunk_text", "args": ["./x/**/*.json", 7, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": [".leading", 2147483647, {"$undefined": true}], "ok": [".leading"], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparatedns:key.path", {"$undefined": true}, {"$undefined": true}], "ok": ["tab\tseparatedns:key.path"], "post": true}
+{"fn": "chunk_text", "args": ["hello world", {"$undefined": true}, 2], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["straße", 2, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["straße", 255, 2147483647], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["日本語のテキスト", {"$undefined": true}, {"$undefined": true}], "ok": ["日本語のテキスト"], "post": true}
+{"fn": "chunk_text", "args": ["  padded  ", -100, 0], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["trailing.", 9223372036854775807, -1], "ok": ["trailing."], "post": true}
+{"fn": "chunk_text", "args": ["line1\nline2", {"$undefined": true}, -100], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["emoji 👍🏽 mix", 0, 0], "error": "ValueError: range() arg 3 must not be zero", "post": true}
+{"fn": "chunk_text", "args": ["﻿bom", 9223372036854775807, -1], "ok": ["﻿bom"], "post": true}
+{"fn": "chunk_text", "args": ["key_name-1", 7, 100], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["héllo wörld", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["👍🏽 thumbs", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["日本語", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["", {"$undefined": true}, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["é", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["İstanbul", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["ılık ırmak", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["👨‍👩‍👧 family", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a b", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["ΣΊΣΥΦΟΣ", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a😀b", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["﻿bom", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a²b x½ y①", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["aⅠb Ⅻ", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["a𐐀b 𝐀bc", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["कि ٣٤", {"$undefined": true}, 255], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", -7, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", -1, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", 0, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", 2147483648, 255], "ok": ["tab\tseparated"], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", -2147483649, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", 9007199254740993, 255], "ok": ["tab\tseparated"], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", 9223372036854775807, 255], "ok": ["tab\tseparated"], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", -9223372036854775808, 255], "ok": [], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, {"$undefined": true}], "ok": ["tab\tseparated"], "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, -7], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, -1], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, 0], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, 2147483648], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, -2147483649], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, 9007199254740993], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, 9223372036854775807], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}
+{"fn": "chunk_text", "args": ["tab\tseparated", {"$undefined": true}, -9223372036854775808], "error": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'", "post": true}

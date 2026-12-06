@@ -1,3 +1,4 @@
+import asyncio
 import logging
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
@@ -25,7 +26,8 @@ async def generate_embedding(req: EmbeddingRequest):
         raise HTTPException(status_code=500, detail="Gemini client not initialized")
 
     try:
-        response = client.models.embed_content(
+        response = await asyncio.to_thread(
+            client.models.embed_content,
             model="gemini-embedding-001",
             contents=[req.text],
             config={"output_dimensionality": 384},

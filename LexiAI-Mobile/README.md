@@ -1,6 +1,6 @@
 # LexAI Mobile
 
-React Native / Expo mobile app for **LexAI** legal research chat with RAG citations, tappable source passage excerpts, and on-device conversation history.
+Responsive Expo website and React Native app for **LexAI** legal research chat with RAG citations, tappable source passage excerpts, and locally saved conversation history.
 
 ## Features
 
@@ -10,7 +10,16 @@ React Native / Expo mobile app for **LexAI** legal research chat with RAG citati
 - **On-Device History**: Saves and searches past legal research threads locally via `AsyncStorage`.
 - **Configurable Backend URL**: Auto-detects your local dev host for Expo Go / Android emulator (`10.0.2.2:8000`) and lets you test or customize the server URL in-app.
 
-## Run Locally
+## Run the Website
+
+```shell
+npm install
+npm run web
+```
+
+Create a static production export with `npm run build:web`.
+
+## Run on Mobile
 
 1. Start the FastAPI backend (`LexiAI-Backend` on port `8000`) as described in the [root README](../README.md).
 2. Install dependencies and start the Expo dev server from `LexiAI-Mobile`:
