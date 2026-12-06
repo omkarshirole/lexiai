@@ -5,3 +5,4 @@ pydantic-settings>=2.2.1
 google-genai>=1.17.0
 pinecone>=5.0.0
 python-dotenv>=1.0.0
+pypdf>=5.0.0

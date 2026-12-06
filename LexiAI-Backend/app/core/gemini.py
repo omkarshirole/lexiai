@@ -16,9 +16,5 @@ def get_gemini_client() -> genai.Client | None:
             _client = genai.Client(api_key=api_keys[0])
             logger.info("Gemini client initialized successfully.")
         else:
-            try:
-                _client = genai.Client()
-                logger.info("Gemini client initialized with default credentials.")
-            except Exception as exc:
-                logger.error("Failed to initialize Gemini client: %s", exc)
+            logger.warning("No GEMINI_API_KEY set; Gemini disabled.")
     return _client
