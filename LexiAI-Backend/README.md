@@ -1,6 +1,6 @@
 # LexiAI Mobile Backend
 
-FastAPI backend serving RAG legal research chat, Gemini embeddings, and health checks for **LexAI Mobile**.
+FastAPI backend serving RAG legal research chat, Gemini embeddings, and health checks for **LexiAI Mobile**.
 
 ## Setup
 
