@@ -28,18 +28,15 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(response.json()["status"], {"healthy", "degraded"})
 
-    def test_both_answer_modes_use_plain_direct_language(self):
-        for grounded in (False, True):
-            with self.subTest(grounded=grounded):
-                prompt = _build_prompt("How does this work?", "", [], grounded)
-                self.assertIn("clear, everyday language", prompt)
-                self.assertIn("Start with the answer", prompt)
-                self.assertIn("Avoid greetings", prompt)
-        grounded_prompt = _build_prompt("Question", "", [{"source": "Act", "text": "Passage"}], True)
-        general_prompt = _build_prompt("Question", "", [], False)
-        self.assertIn("Cite sources with bracket numbers", grounded_prompt)
-        self.assertIn("never imply the answer is source-checked", general_prompt)
-
+    def test_answer_prompt_is_strict_plain_and_structured(self):
+        prompt = _build_prompt("Question", "", [{"source": "Act", "text": "Passage"}])
+        self.assertIn("clear, everyday language", prompt)
+        self.assertIn("Start with the answer", prompt)
+        self.assertIn("Avoid greetings", prompt)
+        self.assertIn("Use ONLY the numbered sources", prompt)
+        self.assertIn("citing sources as [n]", prompt)
+        self.assertIn("CASE TYPE:", prompt)
+        self.assertIn("[1] Source: Act", prompt)
 
 if __name__ == "__main__":
     unittest.main()
